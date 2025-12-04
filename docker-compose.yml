@@ -1,0 +1,23 @@
+version: "3.9"
+
+services:
+  auth-service:
+    build: .
+    env_file:
+      - .env
+    depends_on:
+      - auth-postgres
+    ports:
+      - "8080:8000"
+
+  auth-postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: auth_user
+      POSTGRES_PASSWORD: auth_password
+      POSTGRES_DB: auth_db
+    volumes:
+      - auth_pgdata:/var/lib/postgresql/data
+
+volumes:
+  auth_pgdata:
